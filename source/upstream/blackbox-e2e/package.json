@@ -1,0 +1,27 @@
+{
+  "name": "blackbox-e2e",
+  "version": "1.0.0",
+  "description": "---",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "teststand:run": "tsx tests/teststand/run-stand.ts",
+    "teststand:test": "playwright test --config playwright.teststand.config.ts",
+    "lint": "prettier --check .",
+    "format": "prettier --write ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.2",
+    "dotenv": "^17.4.2",
+    "mqtt": "^5.15.1",
+    "prettier": "^3.8.1",
+    "serialport": "^12.0.0",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  }
+}
