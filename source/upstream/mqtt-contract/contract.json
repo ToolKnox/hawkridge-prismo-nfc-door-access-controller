@@ -1,0 +1,82 @@
+{
+	"topicPrefix": "prismo",
+	"messages": {
+		"scan": {
+			"direction": "device_to_server",
+			"subtopic": "scan",
+			"description": "Device reports an NFC card scan result to the server.",
+			"payload": {
+				"type": "object",
+				"properties": {
+					"uid": { "type": "string", "required": true, "description": "Hashed NFC card UID" },
+					"allowed": {
+						"type": "boolean",
+						"required": true,
+						"description": "Whether the key is in the local allowlist"
+					},
+					"machine_active": {
+						"type": "boolean",
+						"required": false,
+						"description": "Current machine-mode latch state (only present in machine mode)"
+					}
+				}
+			}
+		},
+		"status": {
+			"direction": "device_to_server",
+			"subtopic": "status",
+			"description": "Periodic heartbeat from the device.",
+			"payload": {
+				"type": "object",
+				"properties": {
+					"online": { "type": "boolean", "required": true },
+					"uptime_s": {
+						"type": "integer",
+						"required": false,
+						"description": "Seconds since device boot (lets tests distinguish a runtime reconnect from a reboot)"
+					},
+					"keys_checksum": {
+						"type": "string",
+						"required": true,
+						"description": "sha256_hex(sorted(local allowlist uids).join(',')) — lets the server detect drift and republish cmd_sync"
+					}
+				}
+			}
+		},
+		"cmd_trigger": {
+			"direction": "server_to_device",
+			"subtopic": "cmd/trigger",
+			"description": "Server triggers a physical action on the device (LED/relay/buzzer).",
+			"payload": {
+				"type": "object",
+				"properties": {
+					"action": {
+						"type": "string",
+						"required": true,
+						"enum": ["success", "error", "on", "off"]
+					}
+				}
+			}
+		},
+		"cmd_sync": {
+			"direction": "server_to_device",
+			"subtopic": "cmd/sync",
+			"description": "Server pushes the full authoritative key list (retained message).",
+			"payload": {
+				"type": "object",
+				"properties": {
+					"keys": {
+						"type": "array",
+						"required": true,
+						"items": {
+							"type": "object",
+							"properties": {
+								"uid": { "type": "string", "required": true }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
