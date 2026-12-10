@@ -1,0 +1,23 @@
+.DS_Store
+.mpy-workbench
+__pycache__
+
+# backend / client / shared (npm workspaces)
+node_modules/
+backend/dist/
+client/dist/
+client/public/*.bin
+*.tsbuildinfo
+
+**/.claude/settings.local.json
+firmware/src/config_dev.py
+playwright-report-*/
+trace-data/
+
+# Local dev overrides for docker-compose.dev.yml
+.env
+
+# design-sync
+.ds-sync/
+ds-bundle/
+.design-sync/
